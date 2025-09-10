@@ -99,6 +99,14 @@
           "target": [
             "TargetMaster"
           ]
+        },
+        {
+          "name": "RouteDetails",
+          "pattern": "Products({ID})",
+          "target":[
+            "TargetMaster",
+            "TargetDetails"
+          ]
         }
       ],
       "targets": {
@@ -110,6 +118,12 @@
           "controlId": "container",
           "controlAggregation": "beginColumnPages",
           "name": "Master"
+        },
+        "TargetDetails" :{
+          "parent": "TargetContainer",
+          "controlId": "container",
+          "controlAggregation": "midColumnPages",
+          "viewName": "Details"
         }
       }
     },

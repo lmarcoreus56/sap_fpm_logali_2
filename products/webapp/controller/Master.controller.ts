@@ -10,6 +10,10 @@ import FilterOperator from "sap/ui/model/FilterOperator";
 import Table from "sap/m/Table";
 import ListBinding from "sap/ui/model/ListBinding";
 import Utils from "../utils/Utils";
+import Event from "sap/ui/base/Event";
+import ColumnListItem from "sap/m/ColumnListItem";
+import Context from "sap/ui/model/Context";
+import JSONModel from "sap/ui/model/json/JSONModel";
 /**
  * @namespace com.cristian.products.BaseController
  */
@@ -90,5 +94,19 @@ export default class Master extends BaseController {
         slider.setValue2(100);
 
         this.applyFilter([]);
+    }
+
+    public onNavToDetails(event : Event) : void {
+        const item = (event.getSource() as Table).getSelectedItem() as ColumnListItem;
+        const bindingContext = item.getBindingContext("products") as Context;
+        const path = bindingContext.getPath();
+        const id = bindingContext.getProperty("ID") as string;
+        const viewModel = this.getModel("view") as JSONModel;
+        viewModel.setProperty("/layout","TwoColumnsMidExpanded");
+
+        const router = this.getRouter();
+        router.navTo("RouteDetails", {
+            ID : id 
+        })
     }
 }

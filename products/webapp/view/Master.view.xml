@@ -115,6 +115,8 @@
             <Table
                 id="table"
                 items="{products>/ProductsSet}"
+                mode="SingleSelectMaster"
+                itemPress="onNavToDetails"
             >
                 <headerToolbar>
                     <Toolbar>
@@ -181,7 +183,7 @@
                     </Column>
                 </columns>
                 <items>
-                    <ColumnListItem>
+                    <ColumnListItem type="Navigation">
                         <cells>
                             <Text text="{products>product}" />
                             <Text text="{products>productName}" />

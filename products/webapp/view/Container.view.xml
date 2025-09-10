@@ -1,21 +1,27 @@
-<mvc:View controllerName="com.cristian.products.controller.Container"
+<mvc:View
+    controllerName="com.cristian.products.controller.Container"
     xmlns="sap.m"
     xmlns:f="sap.f"
-    xmlns:mvc="sap.ui.core.mvc">
-
-    <f:FlexibleColumnLayout id="container"
-                            layout="{view>/layout}"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <f:FlexibleColumnLayout
+        id="container"
+        layout="{view>/layout}"
     >
-
         <f:beginColumnPages>
-            <mvc:XMLView id="master"
-                         viewName="com.cristian.products.view.Master"
-                         type="XML"/>
+            <mvc:XMLView
+                id="master"
+                viewName="com.cristian.products.view.Master"
+                type="XML"
+            />
         </f:beginColumnPages>
-    
 
-
+        <f:midColumnPages>
+            <mvc:XMLView
+                id="details"
+                viewName="com.cristian.products.view.Details"
+                type="XML"
+            />
+        </f:midColumnPages>
     </f:FlexibleColumnLayout>
-
-
 </mvc:View>

@@ -1,0 +1,40 @@
+<mvc:View
+    controllerName="com.cristian.products.controller.Details"
+    xmlns="sap.m"
+    xmlns:uxap="sap.uxap"
+    xmlns:mvc="sap.ui.core.mvc"
+>
+    <uxap:ObjectPageLayout id="ObjectPageLayout">
+        <uxap:headerTitle>
+            <uxap:ObjectPageDynamicHeaderTitle>
+                <uxap:expandedHeading>
+                    <FlexBox
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <Title text="{products>product}" />
+                    </FlexBox>
+                </uxap:expandedHeading>
+
+                <uxap:snappedHeading>
+                    <FlexBox
+                        fitContainer="true"
+                        alignItems="Center"
+                    >
+                        <Title text="{products>product}" />
+                    </FlexBox>
+                </uxap:snappedHeading>
+
+                <uxap:expandedContent>
+                    <Text text="{products>productName}" />
+                </uxap:expandedContent>
+
+                <uxap:snappedContent>
+                    <Text text="{products>productName}" />
+                </uxap:snappedContent>
+            </uxap:ObjectPageDynamicHeaderTitle>
+        </uxap:headerTitle>
+
+        <uxap:headerContent />
+    </uxap:ObjectPageLayout>
+</mvc:View>
