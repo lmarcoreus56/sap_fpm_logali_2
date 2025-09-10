@@ -32,7 +32,21 @@
                 <uxap:snappedContent>
                     <Text text="{products>productName}" />
                 </uxap:snappedContent>
+
+                <uxap:actions>
+                    <Button icon="sap-icon://exit-full-screen"
+                            press="toggleFullScreen"
+                            visible="{= ${view>/actionButtonsInfo/midColumn/fullScreen}}"/>
+                    <Button icon="sap-icon://full-screen"
+                            press="toggleFullScreen"
+                            visible="{= !${view>/actionButtonsInfo/midColumn/fullScreen}}"/>
+                    <Button icon="sap-icon://decline"
+                            press="onCloseDetails"/>
+
+                </uxap:actions>
             </uxap:ObjectPageDynamicHeaderTitle>
+
+            
         </uxap:headerTitle>
 
         <uxap:headerContent />
