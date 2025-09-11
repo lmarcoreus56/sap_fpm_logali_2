@@ -104,7 +104,7 @@ export default class Details extends BaseController {
         if(!pFormFragment) {
             pFormFragment = await <Promise<VBox>> this.loadFragment({
                 id: view?.getId(),
-                name: "com.cristian.products.fragment"+sFragmentName
+                name: "com.cristian.products.fragments."+sFragmentName
             });
             console.log(pFormFragment);
             this.formFragments[index] = pFormFragment;
