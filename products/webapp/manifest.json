@@ -102,7 +102,7 @@
         },
         {
           "name": "RouteDetails",
-          "pattern": "Products({ID})",
+          "pattern": "Products(ID={ID}/{action})",
           "target":[
             "TargetMaster",
             "TargetDetails"

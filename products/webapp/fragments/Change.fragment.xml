@@ -1,0 +1,9 @@
+<core:FragmentDefinition 
+                        xmlns="sap.m"
+                        xmlns:core="sp.ui.core">
+
+    <VBox class="sapUiSmallMargin">
+
+    </VBox>
+
+</core:FragmentDefinition>

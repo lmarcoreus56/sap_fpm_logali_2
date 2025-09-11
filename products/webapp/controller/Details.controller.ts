@@ -1,6 +1,11 @@
+import Button from "sap/m/Button";
 import JSONModel from "sap/ui/model/json/JSONModel";
 import BaseController from "./BaseController";
 import { Route$PatternMatchedEvent } from "sap/ui/core/routing/Route";
+import FlexBox from "sap/m/FlexBox";
+import VBox from "sap/m/VBox";
+import Control from "sap/ui/core/Control";
+
 
 /**
  * 
@@ -8,6 +13,12 @@ import { Route$PatternMatchedEvent } from "sap/ui/core/routing/Route";
  */
 
 export default class Details extends BaseController {
+
+    id : string;
+
+    action: string;
+
+    formFragments : VBox[] = [];
 
     public onInit () : void {
 
@@ -18,13 +29,88 @@ export default class Details extends BaseController {
 
     private onMatchObject (event : Route$PatternMatchedEvent) : void {
         const arg = event.getParameter("arguments") as any;
+        const action = arg.action as string;
         const id = arg.ID as string;
+        this.id = id;
+        this.action = action;
         const view = this.getView();
+        const $this = this;
 
         view?.bindElement({
             path: "/ProductsSet("+id+")",
+            model: 'products',
+            parameters:{
+                $select: 'product,productName,description,supplier_ID,category_ID,subCategory_ID,stock_code,rating,price,currency'
+            },
+            events: {
+                dataRequested: function () {
+                    view.setBusy(true);
+                },
+                dataReceived: function () {
+                    view.setBusy(false);
+                    if($this.action === 'create') {
+                        $this.toggleButtonsAndView(true);
+                    }else {
+                        $this.showFormFragment('Display');
+                    }
+                }
+            }
+        });
+    }
+
+    public handleEditPress () : void {
+        this.toggleButtonsAndView(true);
+    }
+
+    public handleDeletePress () : void {
+        this.onCloseDetails();
+    }
+
+    public handleCancelPress () : void {
+        this.toggleButtonsAndView(false);
+    }
+
+    public handleSavePress () : void {
+        this.toggleButtonsAndView(false);
+    }
+
+    private toggleButtonsAndView (bEdit : boolean) : void {
+        (this.byId("edit") as Button).setVisible(!bEdit);
+        (this.byId("save") as Button).setVisible(bEdit);
+        (this.byId("cancel") as Button).setVisible(bEdit);
+
+        this.showFormFragment (bEdit? "Change" : "Display");
+    }
+
+    public async showFormFragment (sFragmentName : string) : Promise<void> {
+        const formProduct = this.byId("formInformation") as FlexBox;
+        formProduct.removeAllItems();
+        const vbox = await this.getFormFragment(sFragmentName);
+
+        vbox.bindElement({
+            path: "/ProductsSet("+this.id+")",
             model: 'products'
         });
+
+        formProduct.addItem(vbox);
+    }
+
+    public async getFormFragment (sFragmentName : string) : Promise<VBox> {
+        const index = (sFragmentName === "Display")? 0 : 1;
+
+        const view = this.getView();
+        let pFormFragment = this.formFragments[index];
+
+        if(!pFormFragment) {
+            pFormFragment = await <Promise<VBox>> this.loadFragment({
+                id: view?.getId(),
+                name: "com.cristian.products.fragment"+sFragmentName
+            });
+            console.log(pFormFragment);
+            this.formFragments[index] = pFormFragment;
+        }
+
+        return pFormFragment;
     }
     
     public toggleFullScreen () : void {

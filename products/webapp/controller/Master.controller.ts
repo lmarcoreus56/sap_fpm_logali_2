@@ -106,7 +106,8 @@ export default class Master extends BaseController {
 
         const router = this.getRouter();
         router.navTo("RouteDetails", {
-            ID : id 
+            ID : id,
+            action: 'edit'
         })
     }
 }
