@@ -5,6 +5,7 @@ import { Route$PatternMatchedEvent } from "sap/ui/core/routing/Route";
 import FlexBox from "sap/m/FlexBox";
 import VBox from "sap/m/VBox";
 import Control from "sap/ui/core/Control";
+import Category from "sap/makit/Category";
 
 
 /**
@@ -27,7 +28,27 @@ export default class Details extends BaseController {
 
     }
 
+    private loadModel () : void {
+        const data = {
+            product: "",
+            productName: "",
+            description: "",
+            supplier_ID: "",
+            Category_ID: "",
+            subCategory: "", 
+            price: null, 
+            currency: "USD"
+        };
+        const model = new JSONModel(data);
+        this.setModel(model, "form");
+    }
+
     private onMatchObject (event : Route$PatternMatchedEvent) : void {
+
+
+        //reset
+        this.loadModel();
+
         const arg = event.getParameter("arguments") as any;
         const action = arg.action as string;
         const id = arg.ID as string;
