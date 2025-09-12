@@ -6,6 +6,8 @@ import FlexBox from "sap/m/FlexBox";
 import VBox from "sap/m/VBox";
 import Control from "sap/ui/core/Control";
 import Category from "sap/makit/Category";
+import Context from "sap/ui/model/odata/v4/Context";
+import Utils from "../utils/Utils";
 
 
 /**
@@ -80,6 +82,10 @@ export default class Details extends BaseController {
     }
 
     public handleEditPress () : void {
+        const bindingContext = this.getView()?.getBindingContext("products") as Context;
+        const formModel = this.getModel("form") as JSONModel;
+        const utils = new Utils();
+        formModel.setData(utils.copy(bindingContext));
         this.toggleButtonsAndView(true);
     }
 
