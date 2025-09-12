@@ -4,11 +4,12 @@ import BaseController from "./BaseController";
 import { Route$PatternMatchedEvent } from "sap/ui/core/routing/Route";
 import FlexBox from "sap/m/FlexBox";
 import VBox from "sap/m/VBox";
-import Control from "sap/ui/core/Control";
-import Category from "sap/makit/Category";
 import Context from "sap/ui/model/odata/v4/Context";
 import Utils from "../utils/Utils";
-
+import Validator from "../utils/Validator";
+import Control from "sap/ui/core/Control";
+import SimpleForm from "sap/ui/layout/form/SimpleForm";
+import UIComponent from "sap/ui/core/UIComponent";
 
 /**
  * 
@@ -17,35 +18,35 @@ import Utils from "../utils/Utils";
 
 export default class Details extends BaseController {
 
-    id : string;
+    id: string;
 
     action: string;
 
-    formFragments : VBox[] = [];
+    formFragments: VBox[] = [];
 
-    public onInit () : void {
+    public onInit(): void {
 
         const router = this.getRouter();
         router.getRoute("RouteDetails")?.attachPatternMatched(this.onMatchObject.bind(this));
 
     }
 
-    private loadModel () : void {
+    private loadModel(): void {
         const data = {
             product: "",
             productName: "",
             description: "",
             supplier_ID: "",
             Category_ID: "",
-            subCategory: "", 
-            price: null, 
+            subCategory: "",
+            price: null,
             currency: "USD"
         };
         const model = new JSONModel(data);
         this.setModel(model, "form");
     }
 
-    private onMatchObject (event : Route$PatternMatchedEvent) : void {
+    private onMatchObject(event: Route$PatternMatchedEvent): void {
 
 
         //reset
@@ -60,9 +61,9 @@ export default class Details extends BaseController {
         const $this = this;
 
         view?.bindElement({
-            path: "/ProductsSet("+id+")",
+            path: "/ProductsSet(" + id + ")",
             model: 'products',
-            parameters:{
+            parameters: {
                 $select: 'product,productName,description,supplier_ID,category_ID,subCategory_ID,stock_code,rating,price,currency'
             },
             events: {
@@ -71,9 +72,9 @@ export default class Details extends BaseController {
                 },
                 dataReceived: function () {
                     view.setBusy(false);
-                    if($this.action === 'create') {
+                    if ($this.action === 'create') {
                         $this.toggleButtonsAndView(true);
-                    }else {
+                    } else {
                         $this.showFormFragment('Display');
                     }
                 }
@@ -81,7 +82,15 @@ export default class Details extends BaseController {
         });
     }
 
-    public handleEditPress () : void {
+    private validate(): boolean {
+        const vbox = this.formFragments[1] as VBox;
+        const aggregations = vbox.getAggregation("items") as Control[];
+        const simpleForms = aggregations[0] as SimpleForm;
+        const validate = new Validator(this.getOwnerComponent() as UIComponent);
+        return validate.validate(simpleForms);
+    }
+
+    public handleEditPress(): void {
         const bindingContext = this.getView()?.getBindingContext("products") as Context;
         const formModel = this.getModel("form") as JSONModel;
         const utils = new Utils();
@@ -89,49 +98,54 @@ export default class Details extends BaseController {
         this.toggleButtonsAndView(true);
     }
 
-    public handleDeletePress () : void {
+    public handleDeletePress(): void {
         this.onCloseDetails();
     }
 
-    public handleCancelPress () : void {
+    public handleCancelPress(): void {
         this.toggleButtonsAndView(false);
     }
 
-    public handleSavePress () : void {
-        this.toggleButtonsAndView(false);
+    public handleSavePress(): void {
+        if (this.validate()) {
+            this.toggleButtonsAndView(false);
+        }
     }
 
-    private toggleButtonsAndView (bEdit : boolean) : void {
+    private toggleButtonsAndView(bEdit: boolean): void {
         (this.byId("edit") as Button).setVisible(!bEdit);
         (this.byId("save") as Button).setVisible(bEdit);
         (this.byId("cancel") as Button).setVisible(bEdit);
 
-        this.showFormFragment (bEdit? "Change" : "Display");
+        this.showFormFragment(bEdit ? "Change" : "Display");
     }
 
-    public async showFormFragment (sFragmentName : string) : Promise<void> {
+    public async showFormFragment(sFragmentName: string): Promise<void> {
         const formProduct = this.byId("formInformation") as FlexBox;
         formProduct.removeAllItems();
         const vbox = await this.getFormFragment(sFragmentName);
 
         vbox.bindElement({
-            path: "/ProductsSet("+this.id+")",
+            path: "/ProductsSet(" + this.id + ")",
             model: 'products'
         });
 
         formProduct.addItem(vbox);
+        if (sFragmentName === 'Change') {
+            this.validate();
+        }
     }
 
-    public async getFormFragment (sFragmentName : string) : Promise<VBox> {
-        const index = (sFragmentName === "Display")? 0 : 1;
+    public async getFormFragment(sFragmentName: string): Promise<VBox> {
+        const index = (sFragmentName === "Display") ? 0 : 1;
 
         const view = this.getView();
         let pFormFragment = this.formFragments[index];
 
-        if(!pFormFragment) {
-            pFormFragment = await <Promise<VBox>> this.loadFragment({
+        if (!pFormFragment) {
+            pFormFragment = await <Promise<VBox>>this.loadFragment({
                 id: view?.getId(),
-                name: "com.cristian.products.fragments."+sFragmentName
+                name: "com.cristian.products.fragments." + sFragmentName
             });
             console.log(pFormFragment);
             this.formFragments[index] = pFormFragment;
@@ -139,27 +153,27 @@ export default class Details extends BaseController {
 
         return pFormFragment;
     }
-    
-    public toggleFullScreen () : void {
+
+    public toggleFullScreen(): void {
         const vFullScreen = (this.getModel("view") as JSONModel).getProperty("/actionButtonsInfo/midColumn/fullScreen");
         (this.getModel("view") as JSONModel).setProperty("/actionButtonsInfo/midColumn/fullScreen", !vFullScreen);
 
-        if (!vFullScreen){
+        if (!vFullScreen) {
             (this.getModel("view") as JSONModel).setProperty("/previousLayout", (this.getModel("view") as JSONModel)
-            .getProperty("/layout"));
+                .getProperty("/layout"));
             (this.getModel("view") as JSONModel).setProperty("/layout", "MidColumnFullScreen");
         } else {
-            (this.getModel("view") as JSONModel).setProperty("/layout",(this.getModel("view") as JSONModel).getProperty("/previousLayout"));
+            (this.getModel("view") as JSONModel).setProperty("/layout", (this.getModel("view") as JSONModel).getProperty("/previousLayout"));
         }
     }
 
-    public onCloseDetails () : void {
+    public onCloseDetails(): void {
         const viewModel = this.getModel("view") as JSONModel;
-        viewModel.setProperty("/layout","OneColumn");
+        viewModel.setProperty("/layout", "OneColumn");
         const router = this.getRouter();
         router.navTo("RouteMaster");
     }
 
 
-    
+
 }

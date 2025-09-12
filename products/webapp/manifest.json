@@ -78,6 +78,14 @@
         {
           "uri": "css/style.css"
         }
+      ],
+      "js": [
+        {
+          "uri": "utils/Validator.js"
+        },
+        {
+          "uri": "utils/Validator.d.ts"
+        }
       ]
     },
     "routing": {
@@ -103,14 +111,14 @@
         {
           "name": "RouteDetails",
           "pattern": "Products(ID={ID}/{action})",
-          "target":[
+          "target": [
             "TargetMaster",
             "TargetDetails"
           ]
         }
       ],
       "targets": {
-        "TargetContainer":{
+        "TargetContainer": {
           "viewName": "Container"
         },
         "TargetMaster": {
@@ -119,7 +127,7 @@
           "controlAggregation": "beginColumnPages",
           "name": "Master"
         },
-        "TargetDetails" :{
+        "TargetDetails": {
           "parent": "TargetContainer",
           "controlId": "container",
           "controlAggregation": "midColumnPages",
