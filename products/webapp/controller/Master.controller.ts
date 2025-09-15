@@ -14,6 +14,7 @@ import Event from "sap/ui/base/Event";
 import ColumnListItem from "sap/m/ColumnListItem";
 import Context from "sap/ui/model/Context";
 import JSONModel from "sap/ui/model/json/JSONModel";
+import { actions } from "sap/fe/test/ListReport";
 /**
  * @namespace com.cristian.products.BaseController
  */
@@ -21,7 +22,8 @@ export default class Master extends BaseController {
 
     /*eslint-disable @typescript-eslint/no-empty-function*/
     public onInit(): void {
-
+        const utils = new Utils();
+        utils.test();
     }
 
     public onSearch(event: FilterBar$SearchEvent): void {
@@ -94,6 +96,19 @@ export default class Master extends BaseController {
         slider.setValue2(100);
 
         this.applyFilter([]);
+    }
+
+    public async handleCreatePress() : Promise<void> {
+        const utils = new Utils();
+        const id = await utils.crud(this, 'create');
+        const viewModel = this.getModel("view") as JSONModel;
+        viewModel.setProperty("/layout","TwoColumnsMidExpanded");
+
+        const router = this.getRouter();
+        router.navTo("RouteDetails", {
+            ID: id,
+            action: 'create'
+        })
     }
 
     public onNavToDetails(event : Event) : void {

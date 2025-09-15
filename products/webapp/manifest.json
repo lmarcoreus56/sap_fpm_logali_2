@@ -78,14 +78,6 @@
         {
           "uri": "css/style.css"
         }
-      ],
-      "js": [
-        {
-          "uri": "utils/Validator.js"
-        },
-        {
-          "uri": "utils/Validator.d.ts"
-        }
       ]
     },
     "routing": {

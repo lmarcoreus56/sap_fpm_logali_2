@@ -120,8 +120,16 @@
             >
                 <headerToolbar>
                     <Toolbar>
-                        <Title id="title"
+                        <Title
+                            id="title"
                             text="{i18n>appTitle} ({products>/ProductsSet/$count})"
+                        />
+                        <ToolbarSpacer />
+                        <Button
+                            text="{i18n>create}"
+                            tooltip="{i18n>create}"
+                            type="Emphasized"
+                            press="handleCreatePress"
                         />
                     </Toolbar>
                 </headerToolbar>

@@ -44,7 +44,7 @@
                 <TextArea value="{form>/description}" />
 
                 <Label
-                    text="{i18n>suppy}"
+                    text="{i18n>supplier}"
                     required="true"
                 />
                 <ComboBox
@@ -141,9 +141,9 @@
                 <Input
                     value="{ path: 'form>/price',
                              type:'sap.ui.model.type.Float',
-                             constraints:{
-                                minimum: 1
-                             }
+                             constraints: {
+                                minimun: 1
+                              }
                             }"
                     description="{form>/currency}"
                 />

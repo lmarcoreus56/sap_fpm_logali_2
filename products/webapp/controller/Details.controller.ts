@@ -24,6 +24,8 @@ export default class Details extends BaseController {
 
     formFragments: VBox[] = [];
 
+    aux : boolean = true;
+
     public onInit(): void {
 
         const router = this.getRouter();
@@ -48,7 +50,6 @@ export default class Details extends BaseController {
 
     private onMatchObject(event: Route$PatternMatchedEvent): void {
 
-
         //reset
         this.loadModel();
 
@@ -72,7 +73,7 @@ export default class Details extends BaseController {
                 },
                 dataReceived: function () {
                     view.setBusy(false);
-                    if ($this.action === 'create') {
+                    if ($this.action === 'create' && $this.aux === true) {
                         $this.toggleButtonsAndView(true);
                     } else {
                         $this.showFormFragment('Display');
@@ -87,6 +88,7 @@ export default class Details extends BaseController {
         const aggregations = vbox.getAggregation("items") as Control[];
         const simpleForms = aggregations[0] as SimpleForm;
         const validate = new Validator(this.getOwnerComponent() as UIComponent);
+        console.log("validate", validate.validate(simpleForms));
         return validate.validate(simpleForms);
     }
 
@@ -98,25 +100,39 @@ export default class Details extends BaseController {
         this.toggleButtonsAndView(true);
     }
 
-    public handleDeletePress(): void {
+    public async handleDeletePress(): Promise<void> {
+        const bindingContext = this.getView()?.getBindingContext("products") as Context;
+        const utils = new Utils();
+        await utils.crud(this, 'delete', bindingContext);
         this.onCloseDetails();
     }
 
     public handleCancelPress(): void {
+        this.loadModel();
         this.toggleButtonsAndView(false);
     }
 
-    public handleSavePress(): void {
-        if (this.validate()) {
-            this.toggleButtonsAndView(false);
+    public async handleSavePress(): Promise<void> {
+        const bindingContext = this.getView()?.getBindingContext("products") as Context;
+        const model = this.getModel("form") as JSONModel;
+        const utils = new Utils();
+        console.log(bindingContext)
+        //if (this.validate()) {
+        console.log("la puta vida entre");
+        this.toggleButtonsAndView(false);
+        if (this.action === 'create') {
+            this.aux = false;
         }
+        this.loadModel();
+        await utils.crud(this, 'update', bindingContext, model);
+        //}
     }
 
     private toggleButtonsAndView(bEdit: boolean): void {
+        console.log("como se muestra el visible", bEdit);
         (this.byId("edit") as Button).setVisible(!bEdit);
         (this.byId("save") as Button).setVisible(bEdit);
         (this.byId("cancel") as Button).setVisible(bEdit);
-
         this.showFormFragment(bEdit ? "Change" : "Display");
     }
 
@@ -172,6 +188,7 @@ export default class Details extends BaseController {
         viewModel.setProperty("/layout", "OneColumn");
         const router = this.getRouter();
         router.navTo("RouteMaster");
+        this.handleCancelPress();
     }
 
 
